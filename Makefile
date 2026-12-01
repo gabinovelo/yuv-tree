@@ -8,6 +8,7 @@ BUILD  := build
 ARVORE := data/arquivo.dat
 RAIZ   := data/raizABM.dat
 FONTES := src/player.c src/video.c src/cache.c src/filtros.c \
+          src/interface.c src/fonte.c \
           lib/bmais.c lib/pilha.c
 OBJ    := $(FONTES:%.c=$(BUILD)/%.o)
 
