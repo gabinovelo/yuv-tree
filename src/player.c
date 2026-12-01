@@ -1,6 +1,5 @@
 /*
  * Player que exibe, com SDL, o video yuv420p armazenado na arvore B+.
- * Baseado em yuv420p_player_sdl.c, fornecido com o trabalho.
  */
 #include "cache.h"
 #include "filtros.h"

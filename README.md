@@ -112,8 +112,7 @@ yuv-tree/
     ├── player.c                 # janela, controles e reprodução
     ├── video.c, video.h         # leitura de quadros da árvore
     ├── cache.c, cache.h         # tabela hash, LRU e pré-carga
-    ├── filtros.c, filtros.h     # filtros de imagem
-    └── yuv420p_player_sdl.c     # player de referência para arquivos .yuv
+    └── filtros.c, filtros.h     # filtros de imagem
 ```
 
 ## Limitações
