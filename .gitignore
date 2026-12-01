@@ -32,3 +32,6 @@ perf.data*
 *~
 .DS_Store
 Thumbs.db
+
+# Documentos locais
+/docs/
