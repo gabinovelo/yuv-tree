@@ -9,7 +9,8 @@ Player de vídeo sem compressão que lê os quadros diretamente de uma árvore B
 - Dois modos de leitura, alternáveis durante a reprodução
 - Velocidade de 0,25x a 2x, reprodução inversa e avanço quadro a quadro
 - Filtros de cinza, negativo e brilho
-- Barra de progresso clicável
+- Interface no estilo de um DVD: menu inicial, seleção de capítulos, ajustes e controles na tela
+- Barra de progresso clicável, dividida em capítulos
 
 ## Requisitos
 
@@ -78,7 +79,33 @@ Ou diretamente:
 | `0` | Remove os filtros |
 | `B` | Alterna o modo de leitura |
 | `F` | Tela cheia |
+| `M` | Para e volta ao menu |
 | `Q` / `Esc` | Sai |
+
+### Menu
+
+O player abre no menu, com o vídeo rodando ao fundo:
+
+- **Continuar**: volta ao ponto em que o vídeo parou (só aparece depois de parar)
+- **Reproduzir**: começa do início
+- **Capítulos**: o vídeo dividido em 8 partes iguais
+- **Ajustes**: modo de leitura, cinza, negativo e brilho
+- **Sair**
+
+Nos menus, as setas navegam, `Enter` escolhe e `Esc` volta. O mouse também funciona.
+
+### Controles na tela
+
+Ao mexer o mouse ou apertar uma tecla durante o vídeo, aparece a barra de controles. Ela some depois de 3 s e fica visível com o vídeo pausado:
+
+| Botão | Ação |
+|---|---|
+| ⏮ / ⏭ | Capítulo anterior ou seguinte |
+| ⏪ / ⏩ | Retrocede ou avança em 2x |
+| ▶ / ⏸ | Reproduz em 1x ou pausa |
+| ⏹ | Para e volta ao menu |
+
+Um clique no vídeo pausa ou continua.
 
 O título da janela mostra o quadro atual, a taxa de quadros, o modo de leitura e a ocupação do cache.
 
@@ -112,7 +139,9 @@ yuv-tree/
     ├── player.c                 # janela, controles e reprodução
     ├── video.c, video.h         # leitura de quadros da árvore
     ├── cache.c, cache.h         # tabela hash, LRU e pré-carga
-    └── filtros.c, filtros.h     # filtros de imagem
+    ├── filtros.c, filtros.h     # filtros de imagem
+    ├── interface.c, interface.h # menu, capítulos, ajustes e controles
+    └── fonte.c, fonte.h         # fonte de mapa de bits para os textos
 ```
 
 ## Limitações
